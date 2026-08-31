@@ -58,6 +58,10 @@ app.use("/api/contact-messages", contactMessageRoutes);
 app.use("/api/milestones", milestoneRoutes);
 app.use("/api/team-members", teamMemberRoutes);
 
+app.get("/", (req, res) => {
+  res.send("Bienvenue sur l'API Kimabu Portal");
+});
+
 // Gestion des erreurs
 app.use(errorHandler);
 
