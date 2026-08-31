@@ -33,7 +33,12 @@ const teamMemberRoutes = require("./routes/teamMemberRoutes");
 const app = express();
 
 // Middlewares
-app.use(cors());
+// Allow CORS for all origins and methods
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
